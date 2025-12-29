@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Learning Platform{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('admin.add_course') }}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Add New Course
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Courses</h5>
+                <h2>{{ courses|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Active Students</h5>
+                <h2>1,234</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Total Revenue</h5>
+                <h2>${{ courses|sum(attribute='price') }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5>Enrollments</h5>
+                <h2>567</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Manage Courses</h3>
+    </div>
+    <div class="card-body">
+        {% if courses %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Instructor</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Duration</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ course.id }}</td>
+                        <td>{{ course.title }}</td>
+                        <td>{{ course.instructor }}</td>
+                        <td><span class="badge bg-secondary">{{ course.category }}</span></td>
+                        <td>${{ course.price }}</td>
+                        <td>{{ course.duration }}</td>
+                        <td>{{ course.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('public.course_detail', id=course.id) }}" 
+                               class="btn btn-info btn-sm" target="_blank">View</a>
+                            <a href="{{ url_for('admin.edit_course', id=course.id) }}" 
+                               class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{{ url_for('admin.delete_course', id=course.id) }}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure you want to delete this course?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <h4>No courses available</h4>
+            <p class="text-muted">Start by adding your first course!</p>
+            <a href="{{ url_for('admin.add_course') }}" class="btn btn-success">Add Course</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - Learning Platform{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title mb-0">{{ course.title }}</h1>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-3"><strong>Instructor:</strong></div>
+                    <div class="col-sm-9">{{ course.instructor }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-3"><strong>Duration:</strong></div>
+                    <div class="col-sm-9">{{ course.duration }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-3"><strong>Category:</strong></div>
+                    <div class="col-sm-9">
+                        <span class="badge bg-secondary">{{ course.category }}</span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-3"><strong>Price:</strong></div>
+                    <div class="col-sm-9">
+                        <span class="h4 text-success">${{ course.price }}</span>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h3>Course Description</h3>
+                <p class="lead">{{ course.description }}</p>
+                
+                <div class="mt-4">
+                    <button class="btn btn-success btn-lg me-2">Enroll Now</button>
+                    <button class="btn btn-outline-primary">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Course Information</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-calendar"></i>
+                        <strong>Created:</strong> {{ course.created_at.strftime('%B %d, %Y') }}
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-users"></i>
+                        <strong>Students:</strong> 1,234
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-star"></i>
+                        <strong>Rating:</strong> 4.8/5
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-certificate"></i>
+                        <strong>Certificate:</strong> Yes
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Share This Course</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-sm">Share on Facebook</button>
+                    <button class="btn btn-info btn-sm">Share on Twitter</button>
+                    <button class="btn btn-success btn-sm">Share on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('public.courses') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+    </a>
+</div>
+{% endblock %}
